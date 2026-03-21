@@ -1,0 +1,11 @@
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Old source images (now in assets/)
+TiLogo.11.16.22.png
+ticmn_logo.png

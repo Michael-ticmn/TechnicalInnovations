@@ -1,0 +1,31 @@
+/* tokens.css — Design tokens (single source of truth) */
+
+:root {
+  /* Colors */
+  --navy:    #0B1120;
+  --navy-2:  #111827;
+  --navy-3:  #1C2A3E;
+  --steel:   #1E3A5F;
+  --ice:     #E8F0FA;
+  --accent:  #2D7DD2;
+  --accent-2:#4FA3E0;
+  --gold:    #C9A84C;
+  --white:   #F5F8FC;
+  --muted:   #8EA3BC;
+  --border:  rgba(255,255,255,0.08);
+  --success: #2a9d5c;
+  --warning: #e6a817;
+  --danger:  #e05252;
+
+  /* Typography */
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+  --font-mono:    'DM Mono', monospace;
+
+  /* Layout */
+  --radius:    4px;
+  --radius-lg: 12px;
+
+  /* Motion */
+  --transition: 0.22s cubic-bezier(0.4,0,0.2,1);
+}

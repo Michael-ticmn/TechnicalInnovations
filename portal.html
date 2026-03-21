@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Portal | Technical Innovations</title>
+  <meta name="description" content="Access your Technical Innovations client portal for ticket management, system status, and account details." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/portal.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     LOGIN SCREEN
+═══════════════════════════════════════════ -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-bg"></div>
+  <div class="login-grid-bg"></div>
+  <div class="login-card">
+    <img src="assets/logo-icon.png" alt="Technical Innovations" class="login-logo-icon" />
+    <div class="login-subtitle">Client Portal</div>
+    <form onsubmit="doLogin(event)">
+      <div class="login-field">
+        <label for="login-email">Email Address</label>
+        <input type="email" id="login-email" placeholder="you@company.com" value="demo@ticmn.com" />
+      </div>
+      <div class="login-field">
+        <label for="login-pass">Password</label>
+        <input type="password" id="login-pass" placeholder="Your password" value="demo1234" />
+      </div>
+      <button type="submit" class="login-btn">Sign In</button>
+    </form>
+    <div class="login-footer">
+      <a href="#">Forgot your password?</a>
+    </div>
+    <a href="index.html" class="login-back">&larr; Back to Main Site</a>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     DASHBOARD
+═══════════════════════════════════════════ -->
+<div class="dashboard" id="dashboard">
+  <div class="dash-nav">
+    <div class="dash-nav-inner">
+      <a href="index.html" class="dash-nav-logo"><img src="assets/logo-full.png" alt="Technical Innovations" /></a>
+      <div class="dash-nav-right">
+        <div class="dash-user">
+          <div class="dash-user-avatar">AC</div>
+          <span>Acme Corp</span>
+        </div>
+        <button class="dash-logout" onclick="doLogout()">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dash-content">
+    <div class="dash-welcome">
+      <div>
+        <h1>Welcome back, Acme Corp</h1>
+        <p>Here's an overview of your environment as of today.</p>
+      </div>
+      <div class="dash-welcome-actions">
+        <button class="new-ticket-btn" onclick="openTktModal()">+ New Ticket</button>
+        <button class="quick-action-btn" onclick="switchPortalTab('tickets')">🎫 Tickets</button>
+        <button class="quick-action-btn">📞 Call Support</button>
+        <button class="quick-action-btn" onclick="switchPortalTab('invoices')">📄 Invoices</button>
+        <button class="quick-action-btn">📊 Run Report</button>
+      </div>
+    </div>
+
+    <!-- Portal Tabs -->
+    <div class="portal-tabs">
+      <button class="portal-tab active" onclick="switchPortalTab('overview')">Overview</button>
+      <button class="portal-tab" onclick="switchPortalTab('invoices')">Invoices <span class="tab-badge">2</span></button>
+      <button class="portal-tab" onclick="switchPortalTab('tickets')">Tickets</button>
+    </div>
+
+    <!-- ═══════ OVERVIEW TAB ═══════ -->
+    <div class="portal-view active" id="view-overview">
+      <div class="dash-status-grid">
+        <div class="dash-status-card status-green">
+          <div class="dash-status-icon">🟢</div>
+          <div class="dash-status-value">All Clear</div>
+          <div class="dash-status-label">System Status</div>
+        </div>
+        <div class="dash-status-card status-gold">
+          <div class="dash-status-icon">🎫</div>
+          <div class="dash-status-value">3</div>
+          <div class="dash-status-label">Open Tickets</div>
+        </div>
+        <div class="dash-status-card status-blue">
+          <div class="dash-status-icon">🖥️</div>
+          <div class="dash-status-value">24</div>
+          <div class="dash-status-label">Managed Devices</div>
+        </div>
+        <div class="dash-status-card status-green">
+          <div class="dash-status-icon">🛡️</div>
+          <div class="dash-status-value">0</div>
+          <div class="dash-status-label">Threats (30d)</div>
+        </div>
+      </div>
+      <div class="dash-main-grid">
+        <div>
+          <div class="dash-panel" style="margin-bottom:1.5rem;">
+            <div class="dash-panel-header">
+              <div class="dash-panel-title">Recent Activity</div>
+              <button class="dash-panel-action">View All</button>
+            </div>
+            <div class="dash-panel-body">
+              <div class="activity-item">
+                <div class="activity-icon">🔒</div>
+                <div>
+                  <div class="activity-text"><strong>SOC Alert cleared</strong> — False positive on inbound traffic from vendor IP range.</div>
+                  <div class="activity-time">Today at 9:14 AM</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-icon">💾</div>
+                <div>
+                  <div class="activity-text"><strong>Backup completed</strong> — Full system backup ran successfully. 42 GB archived.</div>
+                  <div class="activity-time">Today at 3:00 AM</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-icon">💵</div>
+                <div>
+                  <div class="activity-text"><strong>Invoice #TI-1052 sent</strong> — March managed services invoice ($499.00) is ready for review.</div>
+                  <div class="activity-time">Yesterday at 8:00 AM</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-icon">⚡</div>
+                <div>
+                  <div class="activity-text"><strong>Automation deployed</strong> — Invoice approval workflow updated per request.</div>
+                  <div class="activity-time">Yesterday at 11:00 AM</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="dash-panel" style="margin-bottom:1.5rem;">
+            <div class="dash-panel-header">
+              <div class="dash-panel-title">System Health</div>
+            </div>
+            <div class="dash-panel-body">
+              <div class="health-item">
+                <div class="health-name"><span>🌐</span> Network</div>
+                <div class="health-badge operational">Operational</div>
+              </div>
+              <div class="health-item">
+                <div class="health-name"><span>☁️</span> Microsoft 365</div>
+                <div class="health-badge operational">Operational</div>
+              </div>
+              <div class="health-item">
+                <div class="health-name"><span>💾</span> Backup Systems</div>
+                <div class="health-badge operational">Operational</div>
+              </div>
+              <div class="health-item">
+                <div class="health-name"><span>🔒</span> SOC Monitoring</div>
+                <div class="health-badge operational">Operational</div>
+              </div>
+              <div class="health-item">
+                <div class="health-name"><span>🖨️</span> Printers</div>
+                <div class="health-badge maintenance">Maintenance</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════ INVOICES TAB ═══════ -->
+    <div class="portal-view" id="view-invoices">
+
+      <!-- Invoice List View -->
+      <div class="inv-list-view" id="invListView">
+        <div class="inv-summary-grid">
+          <div class="inv-summary-card">
+            <div class="inv-summary-label">Total Outstanding</div>
+            <div class="inv-summary-value">$704.00</div>
+          </div>
+          <div class="inv-summary-card">
+            <div class="inv-summary-label">Overdue</div>
+            <div class="inv-summary-value text-danger">$205.00</div>
+          </div>
+          <div class="inv-summary-card">
+            <div class="inv-summary-label">Paid (YTD)</div>
+            <div class="inv-summary-value text-success">$1,698.00</div>
+          </div>
+          <div class="inv-summary-card">
+            <div class="inv-summary-label">Next Due</div>
+            <div class="inv-summary-value" style="font-size:1.4rem;">Apr 1, 2026</div>
+          </div>
+        </div>
+
+        <div class="inv-toolbar">
+          <div class="inv-filters">
+            <button class="inv-filter-btn active" onclick="filterInvoices(this,'all')">All</button>
+            <button class="inv-filter-btn" onclick="filterInvoices(this,'open')">Open</button>
+            <button class="inv-filter-btn" onclick="filterInvoices(this,'overdue')">Overdue</button>
+            <button class="inv-filter-btn" onclick="filterInvoices(this,'paid')">Paid</button>
+          </div>
+          <input type="text" class="inv-search" placeholder="Search invoices..." />
+        </div>
+
+        <div class="inv-table-wrap">
+          <table class="inv-table">
+            <thead>
+              <tr>
+                <th>Invoice</th>
+                <th>Date</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-status="open" onclick="showInvoiceDetail('1052')">
+                <td><span class="inv-number">TI-1052</span></td>
+                <td class="inv-date">Mar 15, 2026</td>
+                <td class="inv-date">Apr 1, 2026</td>
+                <td><span class="inv-status open">Open</span></td>
+                <td class="inv-amount">$499.00</td>
+              </tr>
+              <tr data-status="overdue" onclick="showInvoiceDetail('1038')">
+                <td><span class="inv-number">TI-1038</span></td>
+                <td class="inv-date">Feb 20, 2026</td>
+                <td class="inv-date">Mar 7, 2026</td>
+                <td><span class="inv-status overdue">Overdue</span></td>
+                <td class="inv-amount">$205.00</td>
+              </tr>
+              <tr data-status="paid" onclick="showInvoiceDetail('1025')">
+                <td><span class="inv-number">TI-1025</span></td>
+                <td class="inv-date">Feb 1, 2026</td>
+                <td class="inv-date">Feb 15, 2026</td>
+                <td><span class="inv-status paid">Paid</span></td>
+                <td class="inv-amount">$499.00</td>
+              </tr>
+              <tr data-status="paid" onclick="showInvoiceDetail('1018')">
+                <td><span class="inv-number">TI-1018</span></td>
+                <td class="inv-date">Jan 15, 2026</td>
+                <td class="inv-date">Feb 1, 2026</td>
+                <td><span class="inv-status paid">Paid</span></td>
+                <td class="inv-amount">$499.00</td>
+              </tr>
+              <tr data-status="paid" onclick="showInvoiceDetail('1010')">
+                <td><span class="inv-number">TI-1010</span></td>
+                <td class="inv-date">Jan 5, 2026</td>
+                <td class="inv-date">Jan 20, 2026</td>
+                <td><span class="inv-status paid">Paid</span></td>
+                <td class="inv-amount">$205.00</td>
+              </tr>
+              <tr data-status="paid" onclick="showInvoiceDetail('0998')">
+                <td><span class="inv-number">TI-0998</span></td>
+                <td class="inv-date">Dec 15, 2025</td>
+                <td class="inv-date">Jan 1, 2026</td>
+                <td><span class="inv-status paid">Paid</span></td>
+                <td class="inv-amount">$499.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Invoice Detail View -->
+      <div class="inv-detail" id="invDetail">
+        <button class="inv-detail-back" onclick="backToInvoiceList()">&larr; Back to Invoices</button>
+
+        <div class="inv-detail-header">
+          <div>
+            <div class="inv-detail-title" id="invDetailTitle">Invoice #TI-1052</div>
+            <div class="inv-detail-meta" id="invDetailMeta">Issued Mar 15, 2026 &middot; Due Apr 1, 2026 &middot; <span class="inv-status open" id="invDetailStatus">Open</span></div>
+          </div>
+          <div class="inv-detail-actions" id="invDetailActions">
+            <button class="inv-download-btn">📄 Download PDF</button>
+            <button class="inv-pay-btn" onclick="openPayModal()">💳 Pay Now</button>
+          </div>
+        </div>
+
+        <div class="inv-card">
+          <div class="inv-card-header">
+            <div style="display:flex;gap:3rem;flex-wrap:wrap;">
+              <div class="inv-from">
+                <div class="inv-addr-label">From</div>
+                <div class="inv-addr-name">Technical Innovations Corp</div>
+                <div class="inv-addr-line">Minneapolis, MN<br>support@ticmn.com<br>763.234.5840</div>
+              </div>
+              <div class="inv-to">
+                <div class="inv-addr-label">Bill To</div>
+                <div class="inv-addr-name" id="invBillTo">Acme Corp</div>
+                <div class="inv-addr-line" id="invBillToAddr">123 Main Street<br>Minneapolis, MN 55401<br>billing@acmecorp.com</div>
+              </div>
+            </div>
+            <div class="inv-info-grid">
+              <div class="inv-info-item">
+                <div class="inv-info-label">Invoice #</div>
+                <div class="inv-info-value" id="invNum">TI-1052</div>
+              </div>
+              <div class="inv-info-item">
+                <div class="inv-info-label">Terms</div>
+                <div class="inv-info-value">Net 15</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Line Items -->
+          <table class="inv-lines" id="invLinesTable">
+            <thead>
+              <tr>
+                <th style="width:50%">Service</th>
+                <th>Qty</th>
+                <th>Rate</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody id="invLinesBody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+
+          <div class="inv-totals">
+            <div class="inv-totals-inner" id="invTotals">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="inv-notes">
+            <div class="inv-notes-label">Notes</div>
+            <p>Payment due within 15 days. Thank you for choosing Technical Innovations.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════ TICKETS TAB ═══════ -->
+    <div class="portal-view" id="view-tickets">
+
+      <!-- Summary Cards -->
+      <div class="inv-summary-grid tkt-summary-grid">
+        <div class="inv-summary-card">
+          <div class="inv-summary-label">Open</div>
+          <div class="inv-summary-value" style="color:var(--accent-2);" id="tktCountOpen">2</div>
+        </div>
+        <div class="inv-summary-card">
+          <div class="inv-summary-label">In Progress</div>
+          <div class="inv-summary-value" style="color:var(--warning);" id="tktCountProgress">1</div>
+        </div>
+        <div class="inv-summary-card">
+          <div class="inv-summary-label">Resolved</div>
+          <div class="inv-summary-value" style="color:var(--success);" id="tktCountResolved">1</div>
+        </div>
+        <div class="inv-summary-card">
+          <div class="inv-summary-label">Total (30d)</div>
+          <div class="inv-summary-value" id="tktCountTotal">4</div>
+        </div>
+      </div>
+
+      <!-- Filter Toolbar -->
+      <div class="inv-toolbar">
+        <div class="inv-filters" id="tktFilters">
+          <button class="inv-filter-btn active" onclick="filterTickets(this,'all')">All <span class="tkt-filter-count">4</span></button>
+          <button class="inv-filter-btn" onclick="filterTickets(this,'open')">Open <span class="tkt-filter-count">2</span></button>
+          <button class="inv-filter-btn" onclick="filterTickets(this,'progress')">In Progress <span class="tkt-filter-count">1</span></button>
+          <button class="inv-filter-btn" onclick="filterTickets(this,'resolved')">Resolved <span class="tkt-filter-count">1</span></button>
+        </div>
+        <button class="new-ticket-btn" onclick="openTktModal()">+ New Ticket</button>
+      </div>
+
+      <!-- Ticket List -->
+      <div class="dash-panel">
+        <div class="dash-panel-body" id="ticketsList">
+          <div class="ticket-item" data-status="open">
+            <div class="ticket-status-dot open"></div>
+            <div class="ticket-info">
+              <div class="ticket-title">VPN not connecting for remote workers</div>
+              <div class="ticket-meta">TI-1247 &middot; Opened 2 hours ago</div>
+            </div>
+            <div class="ticket-priority high">High</div>
+          </div>
+          <div class="ticket-item" data-status="progress">
+            <div class="ticket-status-dot progress"></div>
+            <div class="ticket-info">
+              <div class="ticket-title">SharePoint permissions issue on Marketing folder</div>
+              <div class="ticket-meta">TI-1244 &middot; In progress &middot; Updated 4 hours ago</div>
+            </div>
+            <div class="ticket-priority medium">Medium</div>
+          </div>
+          <div class="ticket-item" data-status="open">
+            <div class="ticket-status-dot open"></div>
+            <div class="ticket-info">
+              <div class="ticket-title">New employee onboarding — M365 account setup</div>
+              <div class="ticket-meta">TI-1241 &middot; Opened yesterday</div>
+            </div>
+            <div class="ticket-priority low">Low</div>
+          </div>
+          <div class="ticket-item" data-status="resolved">
+            <div class="ticket-status-dot resolved"></div>
+            <div class="ticket-info">
+              <div class="ticket-title">Printer offline on 2nd floor</div>
+              <div class="ticket-meta">TI-1238 &middot; Resolved 2 days ago</div>
+            </div>
+            <div class="ticket-priority low">Low</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end dash-content -->
+</div><!-- end dashboard -->
+
+<!-- ═══════════════════════════════════════════
+     PAYMENT MODAL
+═══════════════════════════════════════════ -->
+<div class="pay-overlay" id="payOverlay" onclick="closePayModal(event)">
+  <div class="pay-modal" onclick="event.stopPropagation()">
+    <button class="pay-close" onclick="closePayModal()">&times;</button>
+
+    <div class="pay-form" id="payForm">
+      <h2>Pay Invoice</h2>
+      <div class="pay-amount-display" id="payAmountDisplay">$499.00</div>
+
+      <div class="pay-field">
+        <label>Name on Card</label>
+        <input type="text" placeholder="Jane Smith" value="Jane Smith" />
+      </div>
+      <div class="pay-field">
+        <label>Card Number</label>
+        <input type="text" placeholder="4242 4242 4242 4242" value="4242 4242 4242 4242" />
+      </div>
+      <div class="pay-row">
+        <div class="pay-field">
+          <label>Expiration</label>
+          <input type="text" placeholder="MM / YY" value="12 / 28" />
+        </div>
+        <div class="pay-field">
+          <label>CVC</label>
+          <input type="text" placeholder="123" value="***" />
+        </div>
+      </div>
+      <button class="pay-submit" onclick="processPayment()">🔒 Pay $<span id="payBtnAmount">499.00</span></button>
+      <div class="pay-secure">🔒 Secured with 256-bit SSL encryption</div>
+      <div class="pay-methods">VISA &nbsp;&middot;&nbsp; MASTERCARD &nbsp;&middot;&nbsp; AMEX &nbsp;&middot;&nbsp; ACH</div>
+    </div>
+
+    <div class="pay-success" id="paySuccess">
+      <div class="pay-success-icon">&#10003;</div>
+      <h3>Payment Successful</h3>
+      <p>Your payment of <strong id="paySuccessAmount">$499.00</strong> has been processed. A receipt has been sent to billing@acmecorp.com.</p>
+      <button class="pay-success-btn" onclick="closePayModal()">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     TICKET CREATION MODAL
+═══════════════════════════════════════════ -->
+<div class="tkt-overlay" id="tktOverlay" onclick="closeTktModal(event)">
+  <div class="tkt-modal" onclick="event.stopPropagation()">
+    <button class="tkt-close" onclick="closeTktModal()">&times;</button>
+
+    <div class="tkt-form" id="tktForm">
+      <h2>New Support Ticket</h2>
+      <p class="tkt-subtitle">Describe your issue and we'll get the right team on it.</p>
+
+      <div class="tkt-field">
+        <label for="tktSubject">Subject</label>
+        <input type="text" id="tktSubject" placeholder="Brief summary of the issue" />
+      </div>
+
+      <div class="tkt-row">
+        <div class="tkt-field">
+          <label for="tktPriority">Priority</label>
+          <select id="tktPriority" onchange="updatePriorityPreview()">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+            <option value="critical">Critical</option>
+          </select>
+        </div>
+        <div class="tkt-field">
+          <label for="tktCategory">Category</label>
+          <select id="tktCategory">
+            <option value="software">Software</option>
+            <option value="hardware">Hardware</option>
+            <option value="network">Network</option>
+            <option value="security">Security</option>
+            <option value="account">Account / Access</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="tkt-field">
+        <label for="tktDesc">Description</label>
+        <textarea id="tktDesc" placeholder="Provide details — what happened, when it started, who's affected, and any steps to reproduce..."></textarea>
+      </div>
+
+      <div class="tkt-field">
+        <label>Attachments</label>
+        <div class="tkt-attach-zone" onclick="document.getElementById('tktFileInput').click()">
+          <div class="tkt-attach-icon">📎</div>
+          <div class="tkt-attach-text"><span>Click to upload</span> or drag and drop<br>Screenshots, logs, error messages (max 25 MB)</div>
+          <input type="file" id="tktFileInput" style="display:none" multiple />
+        </div>
+      </div>
+
+      <button class="tkt-submit" onclick="submitTicket()">
+        🎫 Submit Ticket
+      </button>
+    </div>
+
+    <div class="tkt-success" id="tktSuccess">
+      <div class="tkt-success-icon">🎫</div>
+      <h3>Ticket Created</h3>
+      <div class="tkt-number" id="tktNewNumber">TI-1250</div>
+      <p id="tktSuccessSubject">Your ticket has been submitted.</p>
+      <p style="margin-bottom:1.5rem;">You'll receive an email confirmation and a tech will be assigned shortly.</p>
+      <button class="tkt-success-btn primary" onclick="closeTktAndViewTickets()">View Tickets</button>
+      <button class="tkt-success-btn" onclick="closeTktModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+  <script src="js/portal.js"></script>
+
+</body>
+</html>

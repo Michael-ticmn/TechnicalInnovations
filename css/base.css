@@ -1,0 +1,159 @@
+/* base.css — Reset, typography, shared components */
+
+/* ─── Reset ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background: var(--navy);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+/* ─── Layout ─── */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+.section { padding: 6rem 0; }
+.section--alt { background: var(--navy-2); }
+.section--dark { background: var(--navy-3); }
+
+/* ─── Typography ─── */
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  margin-bottom: 1rem;
+  display: block;
+}
+.heading-xl {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  color: var(--white);
+}
+.heading-lg {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.heading-md {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+}
+.body-lg { font-size: 1.1rem; font-weight: 300; color: var(--muted); max-width: 52ch; }
+
+/* ─── Decorative ─── */
+.accent-line {
+  display: inline-block;
+  width: 2.5rem;
+  height: 2px;
+  background: var(--gold);
+  margin-bottom: 1.5rem;
+}
+.divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+  margin: 4rem 0;
+}
+
+/* ─── Buttons ─── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 2rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all var(--transition);
+  border: none;
+  position: relative;
+  overflow: hidden;
+}
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.1), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.5s;
+}
+.btn:hover::after { transform: translateX(100%); }
+.btn-primary {
+  background: var(--accent);
+  color: var(--white);
+}
+.btn-primary:hover { background: var(--accent-2); transform: translateY(-1px); box-shadow: 0 8px 25px rgba(45,125,210,0.3); }
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  border: 1px solid rgba(255,255,255,0.25);
+}
+.btn-outline:hover { border-color: var(--accent-2); color: var(--accent-2); }
+.btn-gold {
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 600;
+}
+.btn-gold:hover { background: #d4b060; transform: translateY(-1px); box-shadow: 0 8px 25px rgba(201,168,76,0.3); }
+
+/* ─── Tags ─── */
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.65rem;
+  border-radius: 2px;
+  background: rgba(45,125,210,0.15);
+  color: var(--accent-2);
+  border: 1px solid rgba(45,125,210,0.3);
+}
+
+/* ─── Touch Targets ─── */
+@media (pointer: coarse) {
+  .btn, button, a, input, select, textarea {
+    min-height: 44px;
+  }
+}
+
+/* ─── Responsive: Tablet (768px) ─── */
+@media (max-width: 768px) {
+  .container { padding: 0 1.5rem; }
+  .section { padding: 4rem 0; }
+  .btn { padding: 0.75rem 1.5rem; font-size: 0.85rem; }
+  .body-lg { font-size: 1rem; }
+  .divider { margin: 2.5rem 0; }
+}
+
+/* ─── Responsive: Phone (480px) ─── */
+@media (max-width: 480px) {
+  .container { padding: 0 1rem; }
+  .section { padding: 3rem 0; }
+  .btn { padding: 0.7rem 1.25rem; font-size: 0.82rem; width: 100%; justify-content: center; }
+  .heading-xl { font-size: clamp(2.2rem, 10vw, 3rem); }
+  .heading-lg { font-size: clamp(1.6rem, 6vw, 2rem); }
+  .heading-md { font-size: clamp(1.2rem, 4vw, 1.4rem); }
+}
+
+/* ─── Responsive: Small Phone (375px) ─── */
+@media (max-width: 375px) {
+  html { font-size: 14px; }
+  .container { padding: 0 0.75rem; }
+  .section { padding: 2.5rem 0; }
+}

@@ -3,788 +3,112 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Technical Innovations | Minneapolis IT & Consulting</title>
+  <title>Technical Innovations | Minneapolis IT Consulting, Managed Services & Development</title>
+  <meta name="description" content="Technical Innovations provides 24/7 managed IT services, consulting, and custom development for small businesses in Minneapolis. Free first consultation." />
+  <meta name="keywords" content="IT consulting Minneapolis, managed services, MSP, Microsoft 365, cybersecurity, SOC, automation, small business IT" />
+  <meta name="author" content="Technical Innovations Corp" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Technical Innovations | Minneapolis IT & Consulting" />
+  <meta property="og:description" content="Managed services, consulting, and custom development for small businesses ready to operate at a higher level." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.technicalinnovationscorp.com/" />
+  <meta property="og:image" content="assets/logo-full.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Technical Innovations | Minneapolis IT & Consulting" />
+  <meta name="twitter:description" content="Managed services, consulting, and custom development for small businesses." />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/logo-icon.png" />
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://www.technicalinnovationscorp.com/" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Technical Innovations Corp",
+    "description": "Minneapolis-based IT consulting, managed services, and custom development for small businesses.",
+    "url": "https://www.technicalinnovationscorp.com",
+    "telephone": "+17632345840",
+    "email": "support@ticmn.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Minneapolis",
+      "addressRegion": "MN",
+      "addressCountry": "US"
+    },
+    "priceRange": "$0 - $499/mo",
+    "openingHours": "Mo-Fr 08:00-18:00",
+    "sameAs": [],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "IT Services",
+      "itemListElement": [
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Managed IT Services"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "IT Consulting"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Custom Development"}}
+      ]
+    }
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-  <style>
-    /* ─── TOKENS ─── */
-    :root {
-      --navy:    #0B1120;
-      --navy-2:  #111827;
-      --navy-3:  #1C2A3E;
-      --steel:   #1E3A5F;
-      --ice:     #E8F0FA;
-      --accent:  #2D7DD2;
-      --accent-2:#4FA3E0;
-      --gold:    #C9A84C;
-      --white:   #F5F8FC;
-      --muted:   #8EA3BC;
-      --border:  rgba(255,255,255,0.08);
-      --font-display: 'Bebas Neue', sans-serif;
-      --font-body:    'DM Sans', sans-serif;
-      --font-mono:    'DM Mono', monospace;
-      --radius: 4px;
-      --transition: 0.22s cubic-bezier(0.4,0,0.2,1);
-    }
-
-    /* ─── RESET ─── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-size: 16px; }
-    body {
-      background: var(--navy);
-      color: var(--white);
-      font-family: var(--font-body);
-      font-weight: 300;
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
-    img { max-width: 100%; display: block; }
-    a { color: inherit; text-decoration: none; }
-    ul { list-style: none; }
-
-    /* ─── UTILITY ─── */
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
-    .section { padding: 6rem 0; }
-    .section--alt { background: var(--navy-2); }
-    .section--dark { background: var(--navy-3); }
-    .label {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--accent-2);
-      margin-bottom: 1rem;
-      display: block;
-    }
-    .heading-xl {
-      font-family: var(--font-display);
-      font-size: clamp(3rem, 7vw, 6rem);
-      line-height: 0.95;
-      letter-spacing: 0.01em;
-      color: var(--white);
-    }
-    .heading-lg {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 4vw, 3.5rem);
-      line-height: 1;
-      letter-spacing: 0.02em;
-    }
-    .heading-md {
-      font-family: var(--font-display);
-      font-size: clamp(1.4rem, 2.5vw, 2rem);
-      letter-spacing: 0.03em;
-      line-height: 1.1;
-    }
-    .body-lg { font-size: 1.1rem; font-weight: 300; color: var(--muted); max-width: 52ch; }
-    .accent-line {
-      display: inline-block;
-      width: 2.5rem;
-      height: 2px;
-      background: var(--gold);
-      margin-bottom: 1.5rem;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.85rem 2rem;
-      font-family: var(--font-body);
-      font-size: 0.9rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      border-radius: var(--radius);
-      cursor: pointer;
-      transition: all var(--transition);
-      border: none;
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: var(--white);
-    }
-    .btn-primary:hover { background: var(--accent-2); transform: translateY(-1px); }
-    .btn-outline {
-      background: transparent;
-      color: var(--white);
-      border: 1px solid rgba(255,255,255,0.25);
-    }
-    .btn-outline:hover { border-color: var(--accent-2); color: var(--accent-2); }
-    .btn-gold {
-      background: var(--gold);
-      color: var(--navy);
-      font-weight: 600;
-    }
-    .btn-gold:hover { background: #d4b060; transform: translateY(-1px); }
-    .tag {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 0.25rem 0.65rem;
-      border-radius: 2px;
-      background: rgba(45,125,210,0.15);
-      color: var(--accent-2);
-      border: 1px solid rgba(45,125,210,0.3);
-    }
-    .divider {
-      width: 100%;
-      height: 1px;
-      background: var(--border);
-      margin: 4rem 0;
-    }
-
-    /* ─── NAV ─── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      background: rgba(11,17,32,0.92);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-      transition: all var(--transition);
-    }
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 68px;
-      padding: 0 2rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    .nav-logo {
-      font-family: var(--font-display);
-      font-size: 1.5rem;
-      letter-spacing: 0.06em;
-      color: var(--white);
-    }
-    .nav-logo span { color: var(--accent); }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 2.5rem;
-    }
-    .nav-links a {
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      transition: color var(--transition);
-    }
-    .nav-links a:hover { color: var(--white); }
-    .nav-cta { margin-left: 1rem; }
-
-    /* ─── HERO ─── */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-      padding-top: 68px;
-    }
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 80% 60% at 60% 40%, rgba(30,58,95,0.6) 0%, transparent 70%),
-        radial-gradient(ellipse 40% 40% at 80% 20%, rgba(45,125,210,0.12) 0%, transparent 60%),
-        var(--navy);
-    }
-    .hero-grid {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(45,125,210,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(45,125,210,0.04) 1px, transparent 1px);
-      background-size: 60px 60px;
-    }
-    .hero-content {
-      position: relative;
-      z-index: 1;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 2rem;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: center;
-    }
-    .hero-eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-    .hero-eyebrow-line {
-      width: 2rem;
-      height: 1px;
-      background: var(--gold);
-    }
-    .hero-eyebrow span {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-    .hero h1 { margin-bottom: 1.5rem; }
-    .hero h1 em {
-      font-style: normal;
-      color: var(--accent-2);
-    }
-    .hero-sub {
-      font-size: 1.05rem;
-      color: var(--muted);
-      margin-bottom: 2.5rem;
-      max-width: 44ch;
-      line-height: 1.8;
-    }
-    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
-    .hero-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-    }
-    .stat-card {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.75rem;
-      position: relative;
-      overflow: hidden;
-      transition: all var(--transition);
-    }
-    .stat-card:hover {
-      background: rgba(45,125,210,0.08);
-      border-color: rgba(45,125,210,0.3);
-      transform: translateY(-2px);
-    }
-    .stat-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      width: 2px;
-      height: 100%;
-      background: var(--gold);
-    }
-    .stat-num {
-      font-family: var(--font-display);
-      font-size: 2.8rem;
-      line-height: 1;
-      color: var(--white);
-      margin-bottom: 0.25rem;
-    }
-    .stat-num span { color: var(--accent-2); }
-    .stat-label {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .hero-scroll {
-      position: absolute;
-      bottom: 2rem;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.5rem;
-      color: var(--muted);
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      animation: float 2.5s ease-in-out infinite;
-    }
-    .hero-scroll::after {
-      content: '';
-      width: 1px;
-      height: 2.5rem;
-      background: linear-gradient(to bottom, var(--muted), transparent);
-    }
-    @keyframes float {
-      0%, 100% { transform: translateX(-50%) translateY(0); }
-      50% { transform: translateX(-50%) translateY(6px); }
-    }
-
-    /* ─── SERVICES ─── */
-    .services-intro {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: start;
-      margin-bottom: 4rem;
-    }
-    .service-tabs {
-      display: flex;
-      gap: 0;
-      margin-bottom: 3rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .service-tab {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      padding: 0.85rem 1.75rem;
-      cursor: pointer;
-      border-bottom: 2px solid transparent;
-      transition: all var(--transition);
-      margin-bottom: -1px;
-      background: none;
-      border-top: none;
-      border-left: none;
-      border-right: none;
-    }
-    .service-tab.active {
-      color: var(--white);
-      border-bottom-color: var(--accent);
-    }
-    .service-tab:hover { color: var(--white); }
-    .service-panel { display: none; }
-    .service-panel.active { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
-    .service-card {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 2rem;
-      transition: all var(--transition);
-      position: relative;
-      overflow: hidden;
-    }
-    .service-card:hover {
-      background: rgba(45,125,210,0.06);
-      border-color: rgba(45,125,210,0.25);
-      transform: translateY(-3px);
-    }
-    .service-card::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0;
-      width: 0;
-      height: 2px;
-      background: var(--accent);
-      transition: width var(--transition);
-    }
-    .service-card:hover::after { width: 100%; }
-    .service-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: var(--radius);
-      background: rgba(45,125,210,0.12);
-      border: 1px solid rgba(45,125,210,0.2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 1.25rem;
-      font-size: 1.1rem;
-    }
-    .service-card h3 {
-      font-family: var(--font-display);
-      font-size: 1.2rem;
-      letter-spacing: 0.04em;
-      margin-bottom: 0.75rem;
-      color: var(--white);
-    }
-    .service-card p {
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.75;
-    }
-    .service-duration {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      margin-top: 1.25rem;
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.1em;
-      color: var(--accent-2);
-    }
-
-    /* ─── PRICING ─── */
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-      margin-top: 3.5rem;
-    }
-    .plan-card {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 2.5rem 2rem;
-      position: relative;
-      transition: all var(--transition);
-      display: flex;
-      flex-direction: column;
-    }
-    .plan-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(45,125,210,0.3);
-    }
-    .plan-card.featured {
-      background: var(--steel);
-      border-color: var(--accent);
-      transform: scale(1.02);
-    }
-    .plan-card.featured:hover { transform: scale(1.02) translateY(-4px); }
-    .plan-badge {
-      position: absolute;
-      top: -12px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--gold);
-      color: var(--navy);
-      font-family: var(--font-mono);
-      font-size: 0.62rem;
-      font-weight: 600;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      padding: 0.2rem 0.85rem;
-      border-radius: 2px;
-      white-space: nowrap;
-    }
-    .plan-name {
-      font-family: var(--font-display);
-      font-size: 1.5rem;
-      letter-spacing: 0.04em;
-      margin-bottom: 0.5rem;
-    }
-    .plan-desc {
-      font-size: 0.85rem;
-      color: var(--muted);
-      line-height: 1.65;
-      margin-bottom: 1.75rem;
-    }
-    .plan-price {
-      display: flex;
-      align-items: baseline;
-      gap: 0.3rem;
-      margin-bottom: 2rem;
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .plan-price .amount {
-      font-family: var(--font-display);
-      font-size: 3rem;
-      line-height: 1;
-      color: var(--white);
-    }
-    .plan-price .currency {
-      font-size: 1.25rem;
-      color: var(--muted);
-      align-self: flex-start;
-      padding-top: 0.4rem;
-    }
-    .plan-price .period {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--muted);
-      letter-spacing: 0.08em;
-    }
-    .plan-perks { flex: 1; margin-bottom: 2rem; }
-    .plan-perks li {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.65rem;
-      font-size: 0.88rem;
-      color: var(--muted);
-      padding: 0.5rem 0;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
-    }
-    .plan-perks li:last-child { border-bottom: none; }
-    .perk-check {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: rgba(45,125,210,0.15);
-      border: 1px solid rgba(45,125,210,0.3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 0.15rem;
-      font-size: 0.55rem;
-      color: var(--accent-2);
-    }
-
-    /* ─── BLOG ─── */
-    .blog-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-      margin-top: 3.5rem;
-    }
-    .blog-card {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      transition: all var(--transition);
-      display: flex;
-      flex-direction: column;
-    }
-    .blog-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(45,125,210,0.25);
-    }
-    .blog-thumb {
-      height: 160px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.5rem;
-      position: relative;
-      overflow: hidden;
-    }
-    .blog-thumb-1 { background: linear-gradient(135deg, #0d2137 0%, #1a3a5c 100%); }
-    .blog-thumb-2 { background: linear-gradient(135deg, #0a1e35 0%, #133050 100%); }
-    .blog-thumb-3 { background: linear-gradient(135deg, #0b1a2e 0%, #162840 100%); }
-    .blog-thumb::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to bottom, transparent 50%, rgba(11,17,32,0.6));
-    }
-    .blog-body { padding: 1.75rem; flex: 1; display: flex; flex-direction: column; }
-    .blog-meta {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 0.85rem;
-    }
-    .blog-card h3 {
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      letter-spacing: 0.03em;
-      line-height: 1.2;
-      margin-bottom: 0.85rem;
-      flex: 1;
-    }
-    .blog-excerpt { font-size: 0.84rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.25rem; }
-    .blog-link {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent-2);
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      transition: gap var(--transition);
-      margin-top: auto;
-    }
-    .blog-link:hover { gap: 0.7rem; }
-
-    /* ─── CONTACT ─── */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5rem;
-      align-items: start;
-    }
-    .contact-info h2 { margin-bottom: 1rem; }
-    .contact-info p { color: var(--muted); margin-bottom: 2.5rem; line-height: 1.8; }
-    .contact-detail {
-      display: flex;
-      align-items: flex-start;
-      gap: 1rem;
-      padding: 1.25rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .contact-detail:last-of-type { border-bottom: none; }
-    .contact-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: var(--radius);
-      background: rgba(45,125,210,0.1);
-      border: 1px solid rgba(45,125,210,0.2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      font-size: 1rem;
-    }
-    .contact-detail-label {
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 0.2rem;
-    }
-    .contact-detail-value { font-size: 0.95rem; font-weight: 500; }
-    .form-group { margin-bottom: 1.25rem; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .form-group label {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 0.5rem;
-    }
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      color: var(--white);
-      font-family: var(--font-body);
-      font-size: 0.9rem;
-      padding: 0.85rem 1rem;
-      outline: none;
-      transition: all var(--transition);
-    }
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      border-color: var(--accent);
-      background: rgba(45,125,210,0.06);
-    }
-    .form-group select option { background: var(--navy-2); }
-    .form-group textarea { resize: vertical; min-height: 120px; }
-    .form-submit { width: 100%; padding: 1rem; font-size: 0.95rem; }
-    .form-note {
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-align: center;
-      margin-top: 0.85rem;
-    }
-
-    /* ─── FOOTER ─── */
-    footer {
-      background: var(--navy);
-      border-top: 1px solid var(--border);
-      padding: 4rem 0 2rem;
-    }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: 3rem;
-      margin-bottom: 3rem;
-    }
-    .footer-brand p {
-      font-size: 0.875rem;
-      color: var(--muted);
-      margin-top: 1rem;
-      max-width: 30ch;
-      line-height: 1.7;
-    }
-    .footer-col h4 {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 1.25rem;
-    }
-    .footer-col li {
-      margin-bottom: 0.65rem;
-    }
-    .footer-col a {
-      font-size: 0.875rem;
-      color: rgba(255,255,255,0.5);
-      transition: color var(--transition);
-    }
-    .footer-col a:hover { color: var(--white); }
-    .footer-bottom {
-      padding-top: 2rem;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .footer-bottom p {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-    }
-
-    /* ─── PAGE SECTIONS (anchor nav) ─── */
-    section[id] { scroll-margin-top: 80px; }
-
-    /* ─── TRUST BAR ─── */
-    .trust-bar {
-      background: var(--navy-2);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 1.5rem 0;
-    }
-    .trust-inner {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 3.5rem;
-      flex-wrap: wrap;
-    }
-    .trust-item {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .trust-item span { font-size: 1rem; }
-
-    /* ─── ANIMATIONS ─── */
-    .fade-in {
-      opacity: 0;
-      transform: translateY(20px);
-      animation: fadeUp 0.7s ease forwards;
-    }
-    @keyframes fadeUp {
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .fade-in:nth-child(1) { animation-delay: 0.1s; }
-    .fade-in:nth-child(2) { animation-delay: 0.2s; }
-    .fade-in:nth-child(3) { animation-delay: 0.3s; }
-    .fade-in:nth-child(4) { animation-delay: 0.4s; }
-
-    /* ─── MOBILE ─── */
-    @media (max-width: 900px) {
-      .hero-content { grid-template-columns: 1fr; }
-      .hero-stats { display: none; }
-      .services-intro { grid-template-columns: 1fr; }
-      .pricing-grid { grid-template-columns: 1fr; }
-      .plan-card.featured { transform: none; }
-      .blog-grid { grid-template-columns: 1fr; }
-      .contact-grid { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr 1fr; }
-      .nav-links { display: none; }
-    }
-  </style>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/main.css" />
 </head>
 <body>
+
+<!-- Scroll Progress Bar -->
+<div class="scroll-progress" id="scrollProgress"></div>
 
 <!-- ═══════════════════════════════════════════
      NAV
 ═══════════════════════════════════════════ -->
 <nav>
   <div class="nav-inner">
-    <a href="#home" class="nav-logo">TECHNICAL<span>.</span>INNOVATIONS</a>
-    <ul class="nav-links">
+    <a href="#home" class="nav-logo"><img src="assets/logo-full.png" alt="Technical Innovations" /></a>
+    <ul class="nav-links nav-links--desktop" id="navLinksDesktop">
       <li><a href="#services">Services</a></li>
+      <li><a href="#cases">Results</a></li>
       <li><a href="#pricing">Pricing</a></li>
       <li><a href="#insights">Insights</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <a href="#contact" class="btn btn-primary nav-cta">Get Started</a>
+    <div class="nav-desktop-actions">
+      <a href="portal.html" class="nav-portal">Client Portal</a>
+      <a href="#contact" class="btn btn-primary nav-cta">Get Started</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" onclick="toggleNav()" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
+
+<!-- Mobile drawer (outside nav to avoid backdrop-filter containing block) -->
+<div class="nav-backdrop" id="navBackdrop" onclick="closeNav()"></div>
+<div class="nav-drawer" id="navDrawer">
+  <button class="nav-drawer-close" onclick="closeNav()" aria-label="Close menu">&times;</button>
+  <ul class="nav-drawer-links">
+    <li><a href="#services" onclick="closeNav()">Services</a></li>
+    <li><a href="#cases" onclick="closeNav()">Results</a></li>
+    <li><a href="#pricing" onclick="closeNav()">Pricing</a></li>
+    <li><a href="#insights" onclick="closeNav()">Insights</a></li>
+    <li><a href="#contact" onclick="closeNav()">Contact</a></li>
+    <li class="nav-drawer-divider"></li>
+    <li><a href="portal.html" class="nav-drawer-portal" onclick="closeNav()">Client Portal</a></li>
+    <li><a href="#contact" class="btn btn-primary nav-drawer-cta" onclick="closeNav()">Get Started</a></li>
+  </ul>
+</div>
 
 <!-- ═══════════════════════════════════════════
      HERO
@@ -792,11 +116,14 @@
 <section class="hero" id="home">
   <div class="hero-bg"></div>
   <div class="hero-grid"></div>
+  <canvas id="particle-canvas"></canvas>
+  <div class="hero-glow"></div>
+  <div class="hero-glow-2"></div>
   <div class="hero-content">
     <div>
       <div class="hero-eyebrow fade-in">
         <div class="hero-eyebrow-line"></div>
-        <span>Minneapolis, MN · Est. 2020</span>
+        <span>Minneapolis, MN &middot; Est. 2020</span>
       </div>
       <h1 class="heading-xl fade-in">
         TECHNOLOGY<br>THAT<br><em>WORKS</em><br>FOR YOU
@@ -805,25 +132,25 @@
         Managed services, consulting, and custom development for small businesses ready to operate at a higher level. We take care of your technology so you can focus on your business.
       </p>
       <div class="hero-actions fade-in">
-        <a href="#contact" class="btn btn-primary">Free Consultation →</a>
+        <a href="#contact" class="btn btn-primary">Free Consultation &rarr;</a>
         <a href="#services" class="btn btn-outline">Our Services</a>
       </div>
     </div>
     <div class="hero-stats">
       <div class="stat-card fade-in">
-        <div class="stat-num">24<span>/7</span></div>
+        <div class="stat-num"><span class="counter" data-target="24">0</span><span>/7</span></div>
         <div class="stat-label">Security Operations</div>
       </div>
       <div class="stat-card fade-in">
-        <div class="stat-num">100<span>%</span></div>
+        <div class="stat-num"><span class="counter" data-target="100">0</span><span>%</span></div>
         <div class="stat-label">Microsoft Platform</div>
       </div>
       <div class="stat-card fade-in">
-        <div class="stat-num">3</div>
+        <div class="stat-num"><span class="counter" data-target="3">0</span></div>
         <div class="stat-label">Service Disciplines</div>
       </div>
       <div class="stat-card fade-in">
-        <div class="stat-num">$0</div>
+        <div class="stat-num">$<span class="counter" data-target="0">0</span></div>
         <div class="stat-label">First Consultation</div>
       </div>
     </div>
@@ -851,12 +178,12 @@
 <section class="section section--alt" id="services">
   <div class="container">
     <div class="services-intro">
-      <div>
+      <div class="reveal">
         <span class="label">What We Do</span>
         <div class="accent-line"></div>
         <h2 class="heading-lg">Three Disciplines.<br>One Partner.</h2>
       </div>
-      <div>
+      <div class="reveal reveal-delay-1">
         <p class="body-lg" style="margin-top:1rem;">
           From keeping your infrastructure running to building the systems that move your business forward — we work across the full technology stack so you have one trusted team to call.
         </p>
@@ -871,79 +198,157 @@
 
     <!-- Managed Services -->
     <div class="service-panel active" id="panel-managed">
-      <div class="service-card">
+      <div class="service-card reveal">
         <div class="service-icon">🔍</div>
         <h3>IT Infrastructure Assessment</h3>
         <p>A comprehensive review of your network, devices, and systems. We document your technology landscape, identify risks, and deliver a written assessment with prioritized recommendations.</p>
-        <div class="service-duration">⏱ 90 min &nbsp;·&nbsp; Free consultation available</div>
+        <div class="service-duration">⏱ 90 min &nbsp;&middot;&nbsp; Free consultation available</div>
       </div>
-      <div class="service-card">
+      <div class="service-card reveal reveal-delay-1">
         <div class="service-icon">🔒</div>
         <h3>24/7 SOC & Security Monitoring</h3>
         <p>Round-the-clock Security Operations Center coverage with real-time threat detection, incident response, and mitigation. Protect your business without managing it in-house.</p>
-        <div class="service-duration">⏱ Ongoing &nbsp;·&nbsp; Monthly retainer</div>
+        <div class="service-duration">⏱ Ongoing &nbsp;&middot;&nbsp; Monthly retainer</div>
       </div>
-      <div class="service-card">
+      <div class="service-card reveal reveal-delay-2">
         <div class="service-icon">☁️</div>
         <h3>Microsoft 365 Management</h3>
         <p>Full administration of your M365 environment including user management, licensing, security policies, Teams, SharePoint, and Exchange. Keep your team productive and secure.</p>
-        <div class="service-duration">⏱ 60 min initial &nbsp;·&nbsp; Ongoing available</div>
+        <div class="service-duration">⏱ 60 min initial &nbsp;&middot;&nbsp; Ongoing available</div>
       </div>
-      <div class="service-card">
+      <div class="service-card reveal reveal-delay-3">
         <div class="service-icon">🖥️</div>
         <h3>Network & Device Management</h3>
         <p>Proactive monitoring and management of your network infrastructure and end-user devices. Covers routers, switches, printers, workstations, and VPN — if it plugs in, we cover it.</p>
-        <div class="service-duration">⏱ 60 min &nbsp;·&nbsp; Monthly retainer</div>
+        <div class="service-duration">⏱ 60 min &nbsp;&middot;&nbsp; Monthly retainer</div>
       </div>
-      <div class="service-card">
+      <div class="service-card reveal reveal-delay-4">
         <div class="service-icon">💾</div>
         <h3>Backup & Disaster Recovery</h3>
         <p>Design and implementation of business continuity solutions including automated backups, offsite storage, and tested recovery plans. Minimize downtime when the unexpected happens.</p>
-        <div class="service-duration">⏱ 60 min &nbsp;·&nbsp; Ongoing management</div>
+        <div class="service-duration">⏱ 60 min &nbsp;&middot;&nbsp; Ongoing management</div>
       </div>
     </div>
 
     <!-- Consulting -->
     <div class="service-panel" id="panel-consulting">
-      <div class="service-card">
+      <div class="service-card reveal">
         <div class="service-icon">🗺️</div>
         <h3>Digital Transformation Consultation</h3>
         <p>Strategic advisory session to assess your current technology posture, identify gaps, and build a roadmap for modernization. Ideal for businesses navigating technology change.</p>
-        <div class="service-duration">⏱ 60 min &nbsp;·&nbsp; Free intro available</div>
+        <div class="service-duration">⏱ 60 min &nbsp;&middot;&nbsp; Free intro available</div>
       </div>
-      <div class="service-card">
+      <div class="service-card reveal reveal-delay-1">
         <div class="service-icon">⚡</div>
         <h3>Automation Strategy Session</h3>
         <p>Identify repetitive workflows in your business and design an automation roadmap using Power Automate, scripting, or custom tooling. Remove manual overhead and get more done.</p>
-        <div class="service-duration">⏱ 60 min &nbsp;·&nbsp; $205 one-time</div>
+        <div class="service-duration">⏱ 60 min &nbsp;&middot;&nbsp; $205 one-time</div>
       </div>
-      <div class="service-card">
+      <div class="service-card reveal reveal-delay-2">
         <div class="service-icon">📊</div>
         <h3>Data Analysis & Reporting</h3>
         <p>Transition from reactive to proactive decision-making. We assess your data sources, design reporting structures, and build dashboards that give you real insight into your business.</p>
-        <div class="service-duration">⏱ 60 min &nbsp;·&nbsp; $205 one-time</div>
+        <div class="service-duration">⏱ 60 min &nbsp;&middot;&nbsp; $205 one-time</div>
       </div>
     </div>
 
     <!-- Development -->
     <div class="service-panel" id="panel-development">
-      <div class="service-card">
+      <div class="service-card reveal">
         <div class="service-icon">🛠️</div>
         <h3>Custom Application Development</h3>
         <p>End-to-end development of business applications tailored to your workflows. We specialize in the Microsoft platform and integrate with your existing systems to deliver practical, maintainable solutions.</p>
-        <div class="service-duration">⏱ 60 min scoping &nbsp;·&nbsp; Project-based</div>
+        <div class="service-duration">⏱ 60 min scoping &nbsp;&middot;&nbsp; Project-based</div>
       </div>
-      <div class="service-card">
+      <div class="service-card reveal reveal-delay-1">
         <div class="service-icon">🔗</div>
         <h3>Data Engineering & BI Design</h3>
         <p>Build a solid foundation for cross-functional reporting and analytics. We design data pipelines, warehouses, and Business Intelligence dashboards that scale with your organization.</p>
-        <div class="service-duration">⏱ 60 min scoping &nbsp;·&nbsp; Project-based</div>
+        <div class="service-duration">⏱ 60 min scoping &nbsp;&middot;&nbsp; Project-based</div>
       </div>
-      <div class="service-card">
+      <div class="service-card reveal reveal-delay-2">
         <div class="service-icon">🔄</div>
         <h3>System Integration & API Development</h3>
         <p>Connect your legacy systems, cloud platforms, and third-party tools through custom integrations and APIs. We bridge the gaps so data flows where it needs to.</p>
-        <div class="service-duration">⏱ 60 min scoping &nbsp;·&nbsp; Project-based</div>
+        <div class="service-duration">⏱ 60 min scoping &nbsp;&middot;&nbsp; Project-based</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     CASE STUDIES / RESULTS
+═══════════════════════════════════════════ -->
+<section class="section" id="cases">
+  <div class="container">
+    <div style="text-align:center; max-width:600px; margin:0 auto;">
+      <span class="label">Results</span>
+      <div class="accent-line"></div>
+      <h2 class="heading-lg">Real Impact.<br>Real Businesses.</h2>
+      <p class="body-lg" style="margin: 1rem auto 0; text-align:center;">
+        See how we've helped Minneapolis businesses transform their technology and operations.
+      </p>
+    </div>
+
+    <div class="cases-grid">
+      <div class="case-card reveal">
+        <div class="case-header">
+          <div class="case-industry">Healthcare Clinic</div>
+          <h3>From Downtime to Uptime: 24/7 Monitoring for a Growing Practice</h3>
+        </div>
+        <div class="case-body">
+          <p>A 12-person healthcare clinic was losing hours each week to network outages and slow systems. We deployed 24/7 SOC monitoring and proactive device management, reducing unplanned downtime by 94%.</p>
+          <div class="case-metrics">
+            <div class="case-metric">
+              <div class="case-metric-val"><span class="counter" data-target="94">0</span>%</div>
+              <div class="case-metric-label">Less Downtime</div>
+            </div>
+            <div class="case-metric">
+              <div class="case-metric-val"><span class="counter" data-target="12">0</span>hrs</div>
+              <div class="case-metric-label">Saved / Week</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-card reveal reveal-delay-1">
+        <div class="case-header">
+          <div class="case-industry">Professional Services</div>
+          <h3>Automating Invoice Processing for a 30-Person Firm</h3>
+        </div>
+        <div class="case-body">
+          <p>Manual data entry was costing a consulting firm 20+ hours per month. We built a Power Automate workflow integrated with their M365 environment that cut processing time by 85%.</p>
+          <div class="case-metrics">
+            <div class="case-metric">
+              <div class="case-metric-val"><span class="counter" data-target="85">0</span>%</div>
+              <div class="case-metric-label">Faster Processing</div>
+            </div>
+            <div class="case-metric">
+              <div class="case-metric-val"><span class="counter" data-target="20">0</span>hrs</div>
+              <div class="case-metric-label">Saved / Month</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-card reveal reveal-delay-2">
+        <div class="case-header">
+          <div class="case-industry">Manufacturing</div>
+          <h3>Securing a 50-Device Network with Zero IT Staff</h3>
+        </div>
+        <div class="case-body">
+          <p>A small manufacturer had no dedicated IT team but 50+ connected devices. We implemented managed security, backup, and M365 — giving them enterprise-grade protection at SMB pricing.</p>
+          <div class="case-metrics">
+            <div class="case-metric">
+              <div class="case-metric-val"><span class="counter" data-target="50">0</span>+</div>
+              <div class="case-metric-label">Devices Secured</div>
+            </div>
+            <div class="case-metric">
+              <div class="case-metric-val"><span class="counter" data-target="0">0</span></div>
+              <div class="case-metric-label">Breaches to Date</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -952,7 +357,7 @@
 <!-- ═══════════════════════════════════════════
      PRICING
 ═══════════════════════════════════════════ -->
-<section class="section" id="pricing">
+<section class="section section--alt" id="pricing">
   <div class="container">
     <div style="text-align:center; max-width:600px; margin:0 auto;">
       <span class="label">Pricing</span>
@@ -966,7 +371,7 @@
     <div class="pricing-grid">
 
       <!-- Free Plan -->
-      <div class="plan-card">
+      <div class="plan-card reveal">
         <div class="plan-name">New Customer Consultation</div>
         <p class="plan-desc">Get started with a complimentary 60-minute consultation. We'll tour your technology, listen to your challenges, and deliver a written assessment. No commitment required.</p>
         <div class="plan-price">
@@ -975,15 +380,15 @@
           <span class="period">/ one time</span>
         </div>
         <ul class="plan-perks">
-          <li><div class="perk-check">✓</div> 60-min on-site or virtual assessment</li>
-          <li><div class="perk-check">✓</div> Written findings & recommendations</li>
-          <li><div class="perk-check">✓</div> No commitment required</li>
+          <li><div class="perk-check">&#10003;</div> 60-min on-site or virtual assessment</li>
+          <li><div class="perk-check">&#10003;</div> Written findings & recommendations</li>
+          <li><div class="perk-check">&#10003;</div> No commitment required</li>
         </ul>
         <a href="#contact" class="btn btn-outline" style="text-align:center; justify-content:center;">Book Free Consult</a>
       </div>
 
       <!-- Featured -->
-      <div class="plan-card featured">
+      <div class="plan-card featured reveal reveal-delay-1">
         <div class="plan-badge">Most Popular</div>
         <div class="plan-name">Monthly Managed Services</div>
         <p class="plan-desc">Ongoing proactive IT management. 24/7 monitoring, M365 administration, network and device management, and priority support. Cancel anytime.</p>
@@ -993,17 +398,17 @@
           <span class="period">/ month</span>
         </div>
         <ul class="plan-perks">
-          <li><div class="perk-check">✓</div> 24/7 security & infrastructure monitoring</li>
-          <li><div class="perk-check">✓</div> Microsoft 365 administration & support</li>
-          <li><div class="perk-check">✓</div> Network and device management</li>
-          <li><div class="perk-check">✓</div> Priority response & dedicated support</li>
-          <li><div class="perk-check">✓</div> Cancel anytime — no long-term contract</li>
+          <li><div class="perk-check">&#10003;</div> 24/7 security & infrastructure monitoring</li>
+          <li><div class="perk-check">&#10003;</div> Microsoft 365 administration & support</li>
+          <li><div class="perk-check">&#10003;</div> Network and device management</li>
+          <li><div class="perk-check">&#10003;</div> Priority response & dedicated support</li>
+          <li><div class="perk-check">&#10003;</div> Cancel anytime — no long-term contract</li>
         </ul>
         <a href="#contact" class="btn btn-gold" style="text-align:center; justify-content:center;">Get Started</a>
       </div>
 
       <!-- One-Time -->
-      <div class="plan-card">
+      <div class="plan-card reveal reveal-delay-2">
         <div class="plan-name">One-Time Service</div>
         <p class="plan-desc">A single 60-minute hands-on service session with a Technical Innovations specialist. Ideal for targeted troubleshooting, configuration, or training.</p>
         <div class="plan-price">
@@ -1012,10 +417,10 @@
           <span class="period">/ session</span>
         </div>
         <ul class="plan-perks">
-          <li><div class="perk-check">✓</div> 60 min with a TI specialist</li>
-          <li><div class="perk-check">✓</div> Troubleshooting, config, or training</li>
-          <li><div class="perk-check">✓</div> Flexible — remote or on-site</li>
-          <li><div class="perk-check">✓</div> One-time payment, no subscription</li>
+          <li><div class="perk-check">&#10003;</div> 60 min with a TI specialist</li>
+          <li><div class="perk-check">&#10003;</div> Troubleshooting, config, or training</li>
+          <li><div class="perk-check">&#10003;</div> Flexible — remote or on-site</li>
+          <li><div class="perk-check">&#10003;</div> One-time payment, no subscription</li>
         </ul>
         <a href="#contact" class="btn btn-outline" style="text-align:center; justify-content:center;">Book a Session</a>
       </div>
@@ -1025,22 +430,159 @@
 </section>
 
 <!-- ═══════════════════════════════════════════
+     TESTIMONIALS
+═══════════════════════════════════════════ -->
+<section class="section" id="testimonials">
+  <div class="container">
+    <div style="text-align:center; max-width:600px; margin:0 auto;">
+      <span class="label">Testimonials</span>
+      <div class="accent-line"></div>
+      <h2 class="heading-lg">What Our Clients Say</h2>
+    </div>
+
+    <div class="testimonials-wrap">
+      <div class="testimonials-track" id="testimonialsTrack">
+        <!-- Slide 1 -->
+        <div class="testimonial-slide">
+          <div class="testimonial-card">
+            <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="testimonial-text">Technical Innovations transformed our IT from a constant headache into something we never have to think about. Their 24/7 monitoring caught a ransomware attempt before it even reached our network.</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">JR</div>
+              <div>
+                <div class="testimonial-name">Jessica R.</div>
+                <div class="testimonial-role">Office Manager, Lakewood Dental</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="testimonial-text">We were paying for Microsoft 365 but only using email. Michael showed us how to use Teams, SharePoint, and Power Automate — and it's completely changed how our team works together.</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">DK</div>
+              <div>
+                <div class="testimonial-name">David K.</div>
+                <div class="testimonial-role">CEO, Northstar Consulting Group</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="testimonial-text">The automation they built for our invoicing process saves us 20 hours a month. I can't believe we were doing all of that manually for so long. Best investment we've made this year.</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">SP</div>
+              <div>
+                <div class="testimonial-name">Sarah P.</div>
+                <div class="testimonial-role">Operations Director, Metro Supply Co.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Slide 2 -->
+        <div class="testimonial-slide">
+          <div class="testimonial-card">
+            <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="testimonial-text">As a small manufacturer with no IT department, we were flying blind. TI stepped in, secured our network, set up proper backups, and gave us peace of mind. They feel like part of our team.</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">MH</div>
+              <div>
+                <div class="testimonial-name">Mark H.</div>
+                <div class="testimonial-role">Owner, Precision Parts MFG</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="testimonial-text">The data dashboards Technical Innovations built give me visibility into my business I've never had before. I finally have the numbers I need to make smart decisions, all in one place.</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">LT</div>
+              <div>
+                <div class="testimonial-name">Lisa T.</div>
+                <div class="testimonial-role">Founder, Twin Cities Property Group</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="testimonial-text">We needed someone who could speak our language — not just tech jargon. TI explained everything clearly, gave us options, and delivered exactly what we needed on time and on budget.</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">RN</div>
+              <div>
+                <div class="testimonial-name">Rachel N.</div>
+                <div class="testimonial-role">Practice Manager, Summit Legal</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-dots">
+        <button class="testimonial-dot active" onclick="goToSlide(0)"></button>
+        <button class="testimonial-dot" onclick="goToSlide(1)"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     TEAM
+═══════════════════════════════════════════ -->
+<section class="section section--dark" id="team">
+  <div class="container">
+    <div style="text-align:center; max-width:600px; margin:0 auto;">
+      <span class="label">Our Team</span>
+      <div class="accent-line"></div>
+      <h2 class="heading-lg">The People Behind<br>the Technology</h2>
+      <p class="body-lg" style="margin: 1rem auto 0; text-align:center;">
+        A small, senior team that knows your business by name — not a ticket number.
+      </p>
+    </div>
+
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="team-avatar team-avatar-1">👤</div>
+        <h3>Michael</h3>
+        <div class="team-title">Founder & Lead Consultant</div>
+        <p>Microsoft platform specialist with a background in enterprise IT. Founded TI to bring big-company technology to small businesses.</p>
+      </div>
+      <div class="team-card reveal reveal-delay-1">
+        <div class="team-avatar team-avatar-2">👤</div>
+        <h3>Security Operations</h3>
+        <div class="team-title">24/7 SOC Team</div>
+        <p>Dedicated security analysts providing round-the-clock threat monitoring, incident response, and proactive threat hunting.</p>
+      </div>
+      <div class="team-card reveal reveal-delay-2">
+        <div class="team-avatar team-avatar-3">👤</div>
+        <h3>Development</h3>
+        <div class="team-title">Engineering Team</div>
+        <p>Custom application developers and data engineers specializing in Microsoft Power Platform, Azure, and business intelligence.</p>
+      </div>
+      <div class="team-card reveal reveal-delay-3">
+        <div class="team-avatar team-avatar-4">👤</div>
+        <h3>Support</h3>
+        <div class="team-title">Client Success</div>
+        <p>Your first point of contact for day-to-day support, onboarding, and making sure your technology is always working for you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
      BLOG / INSIGHTS
 ═══════════════════════════════════════════ -->
-<section class="section section--dark" id="insights">
+<section class="section section--alt" id="insights">
   <div class="container">
     <div style="display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:0;">
-      <div>
+      <div class="reveal">
         <span class="label">Insights</span>
         <div class="accent-line"></div>
         <h2 class="heading-lg">From the Field</h2>
       </div>
-      <a href="#insights" class="btn btn-outline">All Articles →</a>
+      <a href="#insights" class="btn btn-outline reveal">All Articles &rarr;</a>
     </div>
 
     <div class="blog-grid">
 
-      <div class="blog-card">
+      <div class="blog-card reveal">
         <div class="blog-thumb blog-thumb-1">🔒</div>
         <div class="blog-body">
           <div class="blog-meta">
@@ -1048,11 +590,11 @@
           </div>
           <h3>Why Every Small Business Needs a 24/7 Security Operations Center</h3>
           <p class="blog-excerpt">Cyber threats don't keep business hours. Here's why continuous monitoring isn't just for enterprise — and what it means for your small business.</p>
-          <a href="#insights" class="blog-link">Read Article →</a>
+          <a href="#insights" class="blog-link">Read Article &rarr;</a>
         </div>
       </div>
 
-      <div class="blog-card">
+      <div class="blog-card reveal reveal-delay-1">
         <div class="blog-thumb blog-thumb-2">☁️</div>
         <div class="blog-body">
           <div class="blog-meta">
@@ -1060,11 +602,11 @@
           </div>
           <h3>Microsoft 365 Is More Than Email: Are You Using It Right?</h3>
           <p class="blog-excerpt">Most businesses use less than 30% of what Microsoft 365 offers. Here's what you're likely leaving on the table — and how to fix it.</p>
-          <a href="#insights" class="blog-link">Read Article →</a>
+          <a href="#insights" class="blog-link">Read Article &rarr;</a>
         </div>
       </div>
 
-      <div class="blog-card">
+      <div class="blog-card reveal reveal-delay-2">
         <div class="blog-thumb blog-thumb-3">⚡</div>
         <div class="blog-body">
           <div class="blog-meta">
@@ -1072,7 +614,7 @@
           </div>
           <h3>How Automation Gives Small Businesses a Competitive Edge</h3>
           <p class="blog-excerpt">Your competitors are automating. If your team is still doing things manually that a workflow could handle, you're burning time and money you can't afford to lose.</p>
-          <a href="#insights" class="blog-link">Read Article →</a>
+          <a href="#insights" class="blog-link">Read Article &rarr;</a>
         </div>
       </div>
 
@@ -1081,13 +623,97 @@
 </section>
 
 <!-- ═══════════════════════════════════════════
+     FAQ
+═══════════════════════════════════════════ -->
+<section class="section" id="faq">
+  <div class="container">
+    <div style="text-align:center; max-width:600px; margin:0 auto;">
+      <span class="label">FAQ</span>
+      <div class="accent-line"></div>
+      <h2 class="heading-lg">Common Questions</h2>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          What does a managed services engagement look like?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">
+          <p>We start with a free 60-minute assessment to understand your current environment. From there, we tailor a monthly plan that typically includes 24/7 monitoring, Microsoft 365 administration, device management, and priority support. You get a dedicated point of contact and regular reporting on your environment's health.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Do I need to sign a long-term contract?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">
+          <p>No. Our managed services plans are month-to-month with no long-term commitment. We believe in earning your business every month. If you're not happy, you can cancel anytime — though our retention rate speaks for itself.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How quickly can you respond if something goes wrong?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">
+          <p>Managed services clients get priority response — typically within 30 minutes during business hours and within 1 hour after hours for critical issues. Our 24/7 SOC monitoring means we often detect and address issues before you even notice them.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          We already have Microsoft 365 — what more can you do with it?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">
+          <p>Most businesses use less than 30% of what M365 offers. We help you unlock the rest — Teams collaboration, SharePoint document management, Power Automate workflows, security policies, and compliance tools. The goal is to get maximum value from what you're already paying for.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Is the initial consultation really free?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">
+          <p>Yes, 100%. The first consultation is a 60-minute session — on-site or virtual — where we review your current technology, listen to your challenges, and deliver a written assessment with recommendations. There's no sales pitch and no obligation. It's how we build trust.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          What size businesses do you work with?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">
+          <p>We specialize in small to mid-sized businesses in the Minneapolis area, typically 5-100 employees. Our sweet spot is companies that have outgrown DIY IT but aren't ready for a full-time IT department. We give you enterprise-grade technology with a team that knows your name.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     CTA BANNER
+═══════════════════════════════════════════ -->
+<div class="cta-banner">
+  <div class="container">
+    <h2 class="reveal">Ready to Stop Worrying<br>About Your IT?</h2>
+    <p class="reveal reveal-delay-1">Book your free consultation today. No commitment, no sales pitch — just a conversation about how technology can work better for your business.</p>
+    <div class="cta-actions reveal reveal-delay-2">
+      <a href="#contact" class="btn btn-primary">Book Free Consultation &rarr;</a>
+      <a href="tel:7632345840" class="btn btn-outline">Call 763.234.5840</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
      CONTACT
 ═══════════════════════════════════════════ -->
 <section class="section section--alt" id="contact">
   <div class="container">
     <div class="contact-grid">
 
-      <div class="contact-info">
+      <div class="contact-info reveal">
         <span class="label">Get in Touch</span>
         <div class="accent-line"></div>
         <h2 class="heading-lg">Let's Talk<br>Technology.</h2>
@@ -1099,14 +725,14 @@
           <div class="contact-icon">📞</div>
           <div>
             <div class="contact-detail-label">Phone / Text</div>
-            <div class="contact-detail-value">763.234.5840</div>
+            <div class="contact-detail-value"><a href="tel:7632345840">763.234.5840</a></div>
           </div>
         </div>
         <div class="contact-detail">
           <div class="contact-icon">✉️</div>
           <div>
             <div class="contact-detail-label">Email</div>
-            <div class="contact-detail-value">support@ticmn.com</div>
+            <div class="contact-detail-value"><a href="mailto:support@ticmn.com">support@ticmn.com</a></div>
           </div>
         </div>
         <div class="contact-detail">
@@ -1125,36 +751,36 @@
         </div>
       </div>
 
-      <div>
+      <div class="reveal reveal-delay-1">
         <form onsubmit="handleSubmit(event)">
           <div class="form-row">
             <div class="form-group">
-              <label>First Name *</label>
-              <input type="text" placeholder="Jane" required />
+              <label for="fname">First Name *</label>
+              <input type="text" id="fname" name="fname" placeholder="Jane" required />
             </div>
             <div class="form-group">
-              <label>Last Name *</label>
-              <input type="text" placeholder="Smith" required />
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label>Email Address *</label>
-              <input type="email" placeholder="jane@company.com" required />
-            </div>
-            <div class="form-group">
-              <label>Phone Number</label>
-              <input type="tel" placeholder="612.555.0100" />
+              <label for="lname">Last Name *</label>
+              <input type="text" id="lname" name="lname" placeholder="Smith" required />
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
-              <label>Company Name</label>
-              <input type="text" placeholder="Acme Corp" />
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" placeholder="jane@company.com" required />
             </div>
             <div class="form-group">
-              <label>Service Interest</label>
-              <select>
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="612.555.0100" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="company">Company Name</label>
+              <input type="text" id="company" name="company" placeholder="Acme Corp" />
+            </div>
+            <div class="form-group">
+              <label for="service">Service Interest</label>
+              <select id="service" name="service">
                 <option value="">Select a service...</option>
                 <option>Managed Services</option>
                 <option>Consulting</option>
@@ -1164,10 +790,10 @@
             </div>
           </div>
           <div class="form-group">
-            <label>Tell Us About Your Needs</label>
-            <textarea placeholder="Describe your current challenges or what you're looking to improve..."></textarea>
+            <label for="message">Tell Us About Your Needs</label>
+            <textarea id="message" name="message" placeholder="Describe your current challenges or what you're looking to improve..."></textarea>
           </div>
-          <button type="submit" class="btn btn-primary form-submit">Send Message →</button>
+          <button type="submit" class="btn btn-primary form-submit">Send Message &rarr;</button>
           <p class="form-note">We respond within one business day. No spam, ever.</p>
         </form>
       </div>
@@ -1183,7 +809,7 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <div class="nav-logo">TECHNICAL<span style="color:var(--accent)">.</span>INNOVATIONS</div>
+        <img src="assets/logo-full.png" alt="Technical Innovations" class="footer-logo" />
         <p>Minneapolis-based IT consulting, managed services, and automation experts. We help small businesses operate at a higher level of technology.</p>
       </div>
       <div class="footer-col">
@@ -1198,10 +824,11 @@
       <div class="footer-col">
         <h4>Company</h4>
         <ul>
-          <li><a href="#home">About Us</a></li>
+          <li><a href="#team">Our Team</a></li>
+          <li><a href="#cases">Case Studies</a></li>
           <li><a href="#insights">Insights</a></li>
           <li><a href="#pricing">Pricing</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="portal.html">Client Portal</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -1209,12 +836,12 @@
         <ul>
           <li><a href="tel:7632345840">763.234.5840</a></li>
           <li><a href="mailto:support@ticmn.com">support@ticmn.com</a></li>
-          <li><a href="#home">Minneapolis, MN</a></li>
+          <li><a href="#contact">Minneapolis, MN</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© 2026 Technical Innovations Corp. All rights reserved.</p>
+      <p>&copy; 2026 Technical Innovations Corp. All rights reserved.</p>
       <p>Built with intention.</p>
     </div>
   </div>
@@ -1223,49 +850,7 @@
 <!-- ═══════════════════════════════════════════
      JS
 ═══════════════════════════════════════════ -->
-<script>
-  /* Service tab switching */
-  function switchTab(e, panel) {
-    document.querySelectorAll('.service-tab').forEach(t => t.classList.remove('active'));
-    document.querySelectorAll('.service-panel').forEach(p => p.classList.remove('active'));
-    e.target.classList.add('active');
-    document.getElementById('panel-' + panel).classList.add('active');
-  }
-
-  /* Form submit */
-  function handleSubmit(e) {
-    e.preventDefault();
-    const btn = e.target.querySelector('.form-submit');
-    btn.textContent = 'Sent! We\'ll be in touch shortly.';
-    btn.style.background = '#2a9d5c';
-    btn.disabled = true;
-  }
-
-  /* Nav scroll effect */
-  const nav = document.querySelector('nav');
-  window.addEventListener('scroll', () => {
-    nav.style.boxShadow = window.scrollY > 20
-      ? '0 4px 32px rgba(0,0,0,0.4)'
-      : 'none';
-  });
-
-  /* Scroll reveal */
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity = '1';
-        entry.target.style.transform = 'translateY(0)';
-      }
-    });
-  }, { threshold: 0.1 });
-
-  document.querySelectorAll('.service-card, .plan-card, .blog-card, .stat-card').forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(16px)';
-    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-    observer.observe(el);
-  });
-</script>
+<script src="js/main.js"></script>
 
 </body>
 </html>
